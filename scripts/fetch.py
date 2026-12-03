@@ -6,6 +6,7 @@ Saves:
   data/official/latest.pdf + meta    newest NBA official injury report PDF (published every 15 min on game days)
   data/news/latest.json              ESPN NBA news headlines (trends: returns, minutes limits, lineup changes)
   data/scoreboard/latest.json        ESPN scoreboard (games, spreads/odds when listed, game status)
+  data/nfl/{injuries,news,scoreboard}/latest.json   the same three for the NFL (injury designations, news, spreads)
 Read-only, public endpoints, one request each per run. No logins, no betting sites."""
 import json, os, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
@@ -19,11 +20,13 @@ def save(path, data, mode='wb'):
     with open(path, mode) as f: f.write(data)
 log = {'run_at': now.isoformat()}
 E = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba/'
-for key, url, folder in [('injuries', E + 'injuries', 'injuries'), ('news', E + 'news?limit=50', 'news'), ('scoreboard', E + 'scoreboard', 'scoreboard')]:
+F = 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/'
+for key, url, folder in [('injuries', E + 'injuries', 'injuries'), ('news', E + 'news?limit=50', 'news'), ('scoreboard', E + 'scoreboard', 'scoreboard'),
+                         ('nfl_injuries', F + 'injuries', 'nfl/injuries'), ('nfl_news', F + 'news?limit=50', 'nfl/news'), ('nfl_scoreboard', F + 'scoreboard', 'nfl/scoreboard')]:
     try:
         raw = fetch(url); json.loads(raw)
         save(f'data/{folder}/latest.json', raw)
-        if key == 'injuries': save(f'data/injuries/{now:%Y-%m-%d}/{now:%H%M}.json', raw)
+        if key in ('injuries', 'nfl_injuries'): save(f'data/{folder}/{now:%Y-%m-%d}/{now:%H%M}.json', raw)
         log[key] = 'ok'
     except Exception as e: log[key] = f'error: {e}'
 # official report: newest 15-minute slot that exists, looking back up to 3 hours
