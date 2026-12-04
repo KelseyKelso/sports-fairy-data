@@ -7,6 +7,7 @@ Saves:
   data/news/latest.json              ESPN NBA news headlines (trends: returns, minutes limits, lineup changes)
   data/scoreboard/latest.json        ESPN scoreboard (games, spreads/odds when listed, game status)
   data/nfl/{injuries,news,scoreboard}/latest.json   the same three for the NFL (injury designations, news, spreads)
+  data/box/{nba,nfl}/YYYY-MM-DD.json  player box scores for every FINAL game of the last 3 days (ESPN summary boxscore), for grading
 Read-only, public endpoints, one request each per run. No logins, no betting sites."""
 import json, os, datetime as dt, urllib.request
 from zoneinfo import ZoneInfo
@@ -46,4 +47,23 @@ if found:
     save('data/official/latest_meta.json', json.dumps({'slot': s.isoformat(), 'url': url}).encode())
     log['official'] = f'ok {s:%Y-%m-%d %I:%M %p}'
 else: log['official'] = 'no report found in last 3h'
+# box scores: last 3 ET dates, finished games only; a day is rewritten until all its games are final
+for lg, base in (('nba', E), ('nfl', F)):
+    for back in range(1, 4) if lg == 'nba' else range(0, 4):
+        day = (now - dt.timedelta(days=back)).date(); path = f'data/box/{lg}/{day}.json'
+        if os.path.exists(path):
+            try:
+                if json.load(open(path)).get('all_final'): continue
+            except Exception: pass
+        try:
+            sb = json.loads(fetch(base + f'scoreboard?dates={day:%Y%m%d}'))
+            games, all_final = [], True
+            for ev in sb.get('events', []):
+                if not ev.get('status', {}).get('type', {}).get('completed'): all_final = False; continue
+                summ = json.loads(fetch(base + f'summary?event={ev["id"]}'))
+                games.append({'id': ev['id'], 'name': ev.get('shortName'), 'boxscore': summ.get('boxscore', {})})
+            if games:
+                save(path, json.dumps({'date': str(day), 'all_final': all_final, 'games': games}).encode())
+                log[f'box_{lg}_{day}'] = f'ok {len(games)} games'
+        except Exception as e: log[f'box_{lg}_{day}'] = f'error: {e}'
 save('data/last_run.json', json.dumps(log, indent=1).encode()); print(log)
