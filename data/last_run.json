@@ -1,10 +1,12 @@
 {
- "run_at": "2026-12-13T08:14:57.306766-05:00",
+ "run_at": "2026-12-14T00:37:11.986935-05:00",
  "injuries": "ok",
  "news": "ok",
  "scoreboard": "ok",
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2026-12-13 08:00 AM"
+ "official": "ok 2026-12-14 12:30 AM",
+ "box_nba_2026-12-13": "ok 6 games",
+ "box_nfl_2026-12-13": "ok 13 games"
 }
