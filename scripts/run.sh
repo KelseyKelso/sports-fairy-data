@@ -20,7 +20,7 @@ refresh; ok=$?
 [[ "${WATCH_UNTIL:-}" =~ ^([01][0-9]|2[0-3]):[0-5][0-9]$ ]] || exit $ok
 stop=${WATCH_UNTIL/:/}
 while (( 10#$(now_et) < 10#$stop )); do
-  if (( $(date +%s) - start > 5 )); then          # 5.5 h: a job may not pass 6 h, so hand over to a new run
+  if (( $(date +%s) - start >= 0 )); then          # 5.5 h: a job may not pass 6 h, so hand over to a new run
     gh workflow run feed.yml --ref "${GITHUB_REF_NAME:-main}" -f watch_until="$WATCH_UNTIL"; exit 0
   fi
   m=$(date +%M); s=$(date +%S)                          # reports post on the quarter hour; check 3 minutes after
