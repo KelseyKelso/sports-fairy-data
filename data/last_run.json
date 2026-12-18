@@ -1,7 +1,7 @@
 {
- "run_at": "2026-12-17T19:48:00.209019-05:00",
- "event": "workflow_dispatch",
- "watch_until": "21:15",
+ "run_at": "2026-12-17T19:59:21.614960-05:00",
+ "event": "schedule",
+ "watch_until": "",
  "injuries": "ok",
  "news": "ok",
  "scoreboard": "ok",
