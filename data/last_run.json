@@ -1,12 +1,12 @@
 {
- "run_at": "2026-12-18T18:39:10.426316-05:00",
- "event": "schedule",
- "watch_until": "",
+ "run_at": "2026-12-18T18:48:00.565926-05:00",
+ "event": "workflow_dispatch",
+ "watch_until": "20:15",
  "injuries": "ok",
  "news": "ok",
  "scoreboard": "ok",
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2026-12-18 06:30 PM"
+ "official": "ok 2026-12-18 06:45 PM"
 }
