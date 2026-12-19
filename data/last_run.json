@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-18T20:03:00.516199-05:00",
+ "run_at": "2026-12-18T20:18:00.974950-05:00",
  "event": "workflow_dispatch",
  "watch_until": "20:15",
  "injuries": "ok",
@@ -8,5 +8,5 @@
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2026-12-18 08:00 PM"
+ "official": "ok 2026-12-18 08:15 PM"
 }
