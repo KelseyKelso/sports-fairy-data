@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-23T00:51:57.651407-05:00",
+ "run_at": "2026-12-23T15:37:12.565628-05:00",
  "event": "schedule",
  "watch_until": "",
  "injuries": "ok",
@@ -8,6 +8,6 @@
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2026-12-23 12:45 AM",
- "box_nba_2026-12-22": "ok 2 games"
+ "official": "ok 2026-12-23 03:30 PM",
+ "box_nba_2026-12-22": "ok 3 games"
 }
