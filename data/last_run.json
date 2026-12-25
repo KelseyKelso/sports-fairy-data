@@ -1,5 +1,5 @@
 {
- "run_at": "2026-12-25T00:51:05.501863-05:00",
+ "run_at": "2026-12-25T15:30:48.783150-05:00",
  "event": "schedule",
  "watch_until": "",
  "injuries": "ok",
@@ -8,6 +8,5 @@
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2026-12-25 12:45 AM",
- "box_nfl_2026-12-24": "ok 1 games"
+ "official": "ok 2026-12-25 03:30 PM"
 }
