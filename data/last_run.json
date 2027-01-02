@@ -1,5 +1,5 @@
 {
- "run_at": "2027-01-02T00:57:35.650433-05:00",
+ "run_at": "2027-01-02T14:57:48.307164-05:00",
  "event": "schedule",
  "watch_until": "",
  "injuries": "ok",
@@ -8,6 +8,5 @@
  "nfl_injuries": "ok",
  "nfl_news": "ok",
  "nfl_scoreboard": "ok",
- "official": "ok 2027-01-02 12:45 AM",
- "box_nba_2027-01-01": "ok 6 games"
+ "official": "ok 2027-01-02 02:45 PM"
 }
